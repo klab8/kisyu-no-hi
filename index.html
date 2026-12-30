@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="x-dns-prefetch-control" content="off">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V0yJgqMyzWqzYlYR5a8m5tYR5tDDf3ZSGvrfOy5gtJs='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; media-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vC+JsI5Az18ytqH1X1jLCs2Gs6FAmVmQea/jn7H5wd8='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; media-src 'none'">
 <meta name="theme-color" content="#f9e2cf">
 <link rel="icon" href="data:,">
 <title>紀州の陽｜和歌山の朝日・夕陽百選マップ | KLAB8</title>
@@ -34,18 +34,16 @@
 /* Administrative boundary layer, derived from 2026 N03. */
 .map-stage{padding:14px 15px 10px}.map-stage canvas{max-height:none!important;touch-action:pan-y;cursor:crosshair}.map-stage.is-zoomed canvas{touch-action:none;cursor:grab}.map-stage.is-zoomed canvas:active{cursor:grabbing}.map-controls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0 9px}.map-controls button{min-height:34px;padding:5px 10px;border-radius:9px;font-size:11px;background:var(--surface);color:var(--text);line-height:1.3}.map-controls button:first-child,.map-controls button:nth-child(2){font-size:17px;min-width:36px}.map-controls #expandMap{border-color:var(--accent)}.hero.map-expanded{grid-template-columns:1fr}.hero.map-expanded .map-stage canvas{width:min(100%,720px);margin:auto}.hero.map-expanded .hero-content{padding-top:14px}@media(min-width:760px){.hero{grid-template-columns:58% 42%}.map-stage{min-height:460px}}@media(max-width:420px){.map-stage{padding:10px 9px 8px}.map-controls{gap:4px}.map-controls button{font-size:10px;padding:5px 7px}}
 </style>
-<style>button.kl-share,#kl-links :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:34px;width:auto;height:auto;padding:7px 12px;border:1px solid #414639;border-radius:99px;background:#191b16;color:#e0ff72;font:700 13px/1.4 sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;letter-spacing:0}
-#kl-links{position:fixed;inset:0;margin:auto;width:min(390px,92vw);box-sizing:border-box;max-height:90dvh;overflow:auto;padding:22px;background:white;color:#191b16;border:1px solid #65715a;border-radius:16px;text-align:left;font:15px/1.6 sans-serif;z-index:100}
-#kl-links:not([open]),#kl-links [hidden]{display:none!important}
-#kl-links::backdrop{background:#101410aa}
-#kl-links>button:first-child{float:right}
-#kl-links h2{font:700 19px/34px sans-serif;color:#171915;margin:0}
-#kl-links p{font:14px/1.5 sans-serif;color:#393d35;margin:12px 0}
-#kl-links input{display:block;box-sizing:border-box;width:100%;height:auto;padding:9px;font:14px/1.4 sans-serif;color:#171915;background:#f3f5ee;border:1px solid #727868;border-radius:6px}
-#kl-links>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-#kl-links canvas{position:static;display:block;width:100%;height:auto;max-width:100%;border-radius:10px;margin:12px 0}
-#kl-links :focus-visible,button.kl-share:focus-visible{outline:3px solid #4380db;outline-offset:2px}
-@media print{button.kl-share,#kl-links{display:none!important}}</style>
+<style>button.kl-save,#kl-image button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;width:auto;height:auto;padding:7px 12px;border:1px solid #414639;border-radius:99px;background:#191b16;color:#e0ff72;font:700 13px/1.4 sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;letter-spacing:0}
+#kl-image{position:fixed;inset:0;margin:auto;width:min(390px,92vw);box-sizing:border-box;max-height:90dvh;overflow:auto;padding:22px;background:white;color:#191b16;border:1px solid #65715a;border-radius:16px;text-align:left;font:15px/1.6 sans-serif;z-index:100}
+#kl-image:not([open]),#kl-image [hidden]{display:none!important}
+#kl-image::backdrop{background:#101410aa}
+#kl-image>button:first-child{float:right}
+#kl-image h2{font:700 19px/34px sans-serif;color:#171915;margin:0}
+#kl-image p{font:14px/1.5 sans-serif;color:#393d35;margin:12px 0}
+#kl-image canvas{position:static;display:block;width:100%;height:auto;max-width:100%;border-radius:10px;margin:12px 0}
+#kl-image :focus-visible,button.kl-save:focus-visible{outline:3px solid #4380db;outline-offset:2px}
+@media print{button.kl-save,#kl-image{display:none!important}}</style>
 </head>
 <body><main>
 <header><div class="brand"><div class="mark" aria-hidden="true"></div><div><h1>紀州の陽</h1><small>和歌山の朝日・夕陽百選</small></div></div><div class="header-right"><div class="timebox"><strong id="clock">--:--</strong><small id="phaseText">時間に合わせた色</small></div><button class="settings-button" id="openSettings" aria-label="設定">⚙</button></div></header>
@@ -125,7 +123,6 @@ $('themeChoice').addEventListener('change',()=>{theme=$('themeChoice').value;app
 $('export').addEventListener('click',exportFile);$('import').addEventListener('click',()=>$('file').click());$('file').addEventListener('change',()=>importFile($('file').files[0]));
 $('resetVisits').addEventListener('click',()=>{if(confirm('訪問記録をすべて削除しますか？')){visits.clear();save();render();$('backupMessage').textContent='訪問記録をリセットしました。';}});
 
-// KLAB8 public links. No input or result is included in a share URL.
 ;(()=>{
  const host=document.querySelector('footer');
  if(!host)return;
@@ -137,30 +134,21 @@ $('resetVisits').addEventListener('click',()=>{if(confirm('訪問記録をすべ
   if(tag==='button')el.type='button';
   parent.append(el);return el
  };
- const open=make('button','URLを共有',host);
- open.className='kl-share';open.setAttribute('aria-haspopup','dialog');
+ const open=make('button','結果画像を保存',host);
+ open.className='kl-save';open.setAttribute('aria-haspopup','dialog');
  const box=make('dialog','',document.body);
- box.id='kl-links';box.setAttribute('aria-labelledby','kl-title');
+ box.id='kl-image';box.setAttribute('aria-labelledby','kl-image-title');
  const close=make('button','閉じる',box);close.onclick=()=>box.close();
- make('h2','公開URLを共有',box).id='kl-title';
- make('p','入力内容や結果は共有されません。',box);
- const field=make('input','',box);field.readOnly=true;field.value=url;field.setAttribute('aria-label','公開URL');
- const row=make('div','',box);
- const copy=make('button','コピー',row);
- for(const [label,prefix] of [['X','https://twitter.com/intent/tweet?url='],['LINE','https://social-plugins.line.me/lineit/share?url=']]){
-  const a=make('a',label,row);a.href=prefix+encodeURIComponent(url);a.target='_blank';a.rel='noopener noreferrer'
- }
+ make('h2','結果画像の保存',box).id='kl-image-title';
  const status=make('p','',box);status.setAttribute('role','status');
- copy.onclick=async()=>{try{await navigator.clipboard.writeText(url);status.textContent='コピーしました。'}catch{field.select();status.textContent='選択したURLをコピーしてください。'}};
- const show=()=>{status.textContent='';box.showModal()};
- open.onclick=show;
+ const show=()=>box.showModal();
  const canvas=make('canvas','',box);canvas.width=1080;canvas.height=600;
  canvas.setAttribute('role','img');
- const download=make('button','結果画像を保存',box);
+ const download=make('button','PNGを保存',box);
  const read=id=>document.getElementById(id)?.textContent.trim()||'';
  const preview=()=>{
   const value='訪問済み '+read('totalVisited');
-  canvas.hidden=download.hidden=!value;if(!value)return;
+  canvas.hidden=download.hidden=!value;if(!value){status.textContent='結果が出てから保存できます。';return}
   canvas.setAttribute('aria-label',name+' '+value);
   const g=canvas.getContext('2d');
   g.fillStyle='#141614';g.fillRect(0,0,1080,600);
@@ -173,7 +161,7 @@ $('resetVisits').addEventListener('click',()=>{if(confirm('訪問記録をすべ
   if(!blob){status.textContent='画像を作成できませんでした。';return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='KLAB8-result.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  });
- open.onclick=()=>{preview();show()};
+ open.onclick=()=>{status.textContent='';preview();show()};
 
 })();
 </script>
